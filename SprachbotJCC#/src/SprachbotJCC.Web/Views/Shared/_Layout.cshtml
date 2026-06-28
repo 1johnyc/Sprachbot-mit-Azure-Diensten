@@ -1,0 +1,23 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    @{ var chemin = Context.Request.Path.Value ?? string.Empty; }
+    <nav class="nav-mode" aria-label="Navigation principale">
+        <a href="/" class="@(chemin == "/" ? "is-active" : string.Empty)">Chat</a>
+        <a href="/dashboard" class="@(chemin.StartsWith("/dashboard", System.StringComparison.OrdinalIgnoreCase) ? "is-active" : string.Empty)">Dashboard</a>
+    </nav>
+
+    <main class="conteneur-principal">
+        @RenderBody()
+    </main>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

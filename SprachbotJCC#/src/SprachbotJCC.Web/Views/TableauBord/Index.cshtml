@@ -1,0 +1,103 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<section id="tableau-bord-app" class="dashboard-shell">
+    <div class="tableau-bord-intro">
+        <h1>Benutzer-Dashboard</h1>
+    </div>
+
+    <section id="zone-connexion" class="carte carte--large">
+        <h2>Anmeldung</h2>
+        <form id="login-form" class="grille-formulaire">
+            <label>
+                <span>SQL-Benutzer</span>
+                <input name="username" type="text" autocomplete="username" />
+            </label>
+            <label>
+                <span>Passwort</span>
+                <input name="password" type="password" autocomplete="current-password" />
+            </label>
+            <div class="ligne-actions">
+                <button type="submit">Anmelden</button>
+            </div>
+        </form>
+        <p id="login-message" class="message-etat"></p>
+    </section>
+
+    <section id="zone-tableau" class="tableau-bord-contenu" hidden>
+        <div class="grille-metrics">
+            <article class="carte metrique">
+                <span class="metrique-label">Gesamt</span>
+                <strong id="stat-total" class="metrique-value">0</strong>
+            </article>
+            <article class="carte metrique">
+                <span class="metrique-label">Heute</span>
+                <strong id="stat-today" class="metrique-value">0</strong>
+            </article>
+            <article class="carte metrique">
+                <span class="metrique-label">Diese Woche</span>
+                <strong id="stat-week" class="metrique-value">0</strong>
+            </article>
+        </div>
+
+        <div class="barre-actions">
+            <input id="search-input" type="search" placeholder="Suchen..." />
+            <div class="groupe-actions">
+                <button id="refresh-button" type="button">Aktualisieren</button>
+                <button id="add-button" type="button">Hinzufuegen</button>
+                <a id="export-json" class="bouton-secondaire" href="#" target="_blank">JSON</a>
+                <a id="export-csv" class="bouton-secondaire" href="#" target="_blank">CSV</a>
+                <a id="export-pdf" class="bouton-secondaire" href="#" target="_blank">PDF</a>
+                <button id="logout-button" type="button" class="bouton-secondaire">Abmelden</button>
+            </div>
+        </div>
+
+        <section class="carte carte--large">
+            <div class="tableau-enveloppe">
+                <table class="tableau">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Vorname</th>
+                            <th>Nachname</th>
+                            <th>Email</th>
+                            <th>Land</th>
+                            <th>Aktionen</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users-tbody"></tbody>
+                </table>
+            </div>
+            <div class="pagination">
+                <button id="prev-page" type="button">Zurueck</button>
+                <span id="page-indicator"></span>
+                <button id="next-page" type="button">Weiter</button>
+            </div>
+        </section>
+    </section>
+</section>
+
+<dialog id="user-dialog" class="boite-dialogue">
+    <form id="user-form" method="dialog" class="grille-formulaire">
+        <h3 id="user-dialog-title">Benutzer</h3>
+        <input type="hidden" name="userId" />
+        <label><span>Vorname</span><input name="firstName" /></label>
+        <label><span>Nachname</span><input name="lastName" /></label>
+        <label><span>Email</span><input name="email" type="email" /></label>
+        <label><span>Geburtsdatum</span><input name="birthDate" type="date" /></label>
+        <label><span>Telefon</span><input name="phone" /></label>
+        <label><span>Strasse</span><input name="street" /></label>
+        <label><span>Postleitzahl</span><input name="zip" /></label>
+        <label><span>Stadt</span><input name="city" /></label>
+        <label><span>Land</span><input name="country" /></label>
+        <div class="ligne-actions">
+            <button type="button" id="cancel-user-dialog" class="bouton-secondaire">Abbrechen</button>
+            <button type="submit">Speichern</button>
+        </div>
+    </form>
+</dialog>
+
+@section Scripts {
+    <script src="~/js/dashboard.js" asp-append-version="true"></script>
+}

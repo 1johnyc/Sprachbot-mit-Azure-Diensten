@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>SprachbotJCC.Web</AssemblyName>
+    <RootNamespace>SprachbotJCC.Web</RootNamespace>
+    <UserSecretsId>SprachbotJCC.Web-640c5315-bf66-4208-a282-02f4d2daa314</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Azure.AI.Projects" Version="2.0.0-beta.2" />
+    <PackageReference Include="Azure.AI.Extensions.OpenAI" Version="2.0.0-beta.1" />
+    <PackageReference Include="Azure.AI.OpenAI" Version="2.5.0-beta.1" />
+    <PackageReference Include="Azure.AI.VoiceLive" Version="1.1.0" />
+    <PackageReference Include="Azure.Identity" Version="1.21.0" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="7.0.1" />
+    <PackageReference Include="QuestPDF" Version="2025.7.4" />
+    <PackageReference Include="YamlDotNet" Version="16.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="OpenApi/**" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

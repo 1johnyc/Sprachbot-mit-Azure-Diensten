@@ -1,0 +1,34 @@
+@{
+    ViewData["Title"] = "Registrierung";
+}
+
+<section id="chat-app" class="page-hero">
+    <div class="hero-bloc">
+        <h1>Registrierungsassistent</h1>
+    </div>
+
+    <div class="grille-chat">
+        <section class="carte carte--large">
+            <div id="chat-messages" class="messages"></div>
+            <form id="chat-form" class="composer">
+                <input id="chat-input" type="text" placeholder="Schreibe deine Nachricht..." autocomplete="off" />
+                <button type="submit">Senden</button>
+            </form>
+        </section>
+
+        <aside class="carte panneau-voix">
+            <div class="bloc-info">
+                <h2>Sprache</h2>
+                <p id="voice-status">Wird geladen...</p>
+            </div>
+            <div class="actions-voix">
+                <button id="voice-connect" type="button">Verbinden</button>
+                <button id="voice-disconnect" type="button" class="bouton-secondaire">Trennen</button>
+            </div>
+        </aside>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/chat.js" asp-append-version="true"></script>
+}
